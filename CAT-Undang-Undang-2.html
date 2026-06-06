@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">D Ajiks Akademi – CAT</title>
+<style>
+  :root{
+    --bg:#070b11; --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.07);
+    --accent:#34d399; --accent2:#22d3ee; --glow:rgba(52,211,153,.32);
+    --text:#eaf3f0; --muted:#8ba39b;
+    --ok:#34d399; --bad:#fb7185; --warn:#fbbf24;
+    --border:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;position:relative;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+      radial-gradient(60% 50% at 12% 8%, rgba(52,211,153,.16), transparent 60%),
+      radial-gradient(55% 50% at 92% 96%, rgba(34,211,238,.14), transparent 60%),
+      linear-gradient(160deg,#070b11,#0a0f16 60%,#070a10)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;
+      background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:46px 46px;-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 80%);mask-image:radial-gradient(circle at 50% 30%,#000,transparent 80%)}
+  .wrap{max-width:840px;margin:0 auto;padding:26px 18px 64px}
+  .hidden{display:none!important}
+  .hero{position:relative;border-radius:22px;overflow:hidden;margin-bottom:20px;height:400px;border:1px solid var(--border);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 66%;display:block;filter:saturate(1.12) contrast(1.05);transform-origin:50% 66%;will-change:transform;backface-visibility:hidden;animation:heroZoom 30s cubic-bezier(.4,0,.2,1) infinite alternate;image-rendering:auto}
+  @keyframes heroZoom{0%{transform:scale(1.0)}100%{transform:scale(1.3)}}
+  @media(prefers-reduced-motion:reduce){.hero img{animation:none;transform:scale(1.08)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,17,.05) 0%,rgba(7,11,17,.35) 45%,rgba(7,11,17,.92) 100%)}
+  .hero-cap{position:absolute;left:22px;bottom:16px;z-index:2}
+  .hero-cap .tag{display:inline-block;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);background:rgba(7,11,17,.4);padding:3px 10px;border-radius:99px;backdrop-filter:blur(6px);margin-bottom:8px}
+  .hero-cap h1{font-size:1.5rem;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+  .card{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:28px;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 10px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+  h1{font-size:1.65rem;margin-bottom:6px;letter-spacing:-.3px}
+  h2{font-size:1.25rem;margin:18px 0 10px}
+  .sub{color:var(--muted);margin-bottom:22px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+  .stat{flex:1;min-width:130px;background:var(--glass2);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center;transition:.2s}
+  .stat:hover{border-color:rgba(52,211,153,.4);transform:translateY(-2px)}
+  .stat b{display:block;font-size:1.6rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:800}
+  .stat span{color:var(--muted);font-size:.82rem;letter-spacing:.3px}
+  label{display:block;margin:16px 0 7px;font-weight:600;font-size:.92rem;letter-spacing:.2px}
+  input[type=text]{width:100%;padding:13px 16px;border-radius:13px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font-size:1rem;transition:.18s}
+  input[type=text]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:13px;padding:13px 22px;font-size:1rem;font-weight:600;cursor:pointer;transition:.18s;text-decoration:none;letter-spacing:.2px}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04140d;box-shadow:0 6px 24px var(--glow)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px var(--glow)}
+  .btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(52,211,153,.4)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .err{color:var(--bad);margin-top:8px;font-size:.9rem;min-height:1.2em}
+  .thead{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:15px 20px;margin-bottom:16px;flex-wrap:wrap;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .timer{font-size:1.35rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;text-shadow:0 0 14px var(--glow)}
+  .timer.low{color:var(--bad);text-shadow:0 0 14px rgba(251,113,133,.5)}
+  .progress-info{color:var(--muted);font-size:.9rem}
+  .bar{height:7px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin:10px 0 0}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:.3s;box-shadow:0 0 12px var(--glow)}
+  .qnum{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:1px;text-transform:uppercase}
+  .qtext{font-size:1.18rem;margin:10px 0 20px;font-weight:500;line-height:1.55}
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{display:flex;align-items:center;gap:13px;padding:14px 17px;border:1px solid var(--border);border-radius:14px;cursor:pointer;background:rgba(255,255,255,.03);transition:.15s}
+  .opt:hover{border-color:rgba(52,211,153,.45);background:rgba(255,255,255,.06)}
+  .opt.sel{border-color:var(--accent);background:rgba(52,211,153,.12);box-shadow:0 0 0 1px var(--accent) inset}
+  .opt .mark{width:27px;height:27px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;transition:.15s}
+  .opt.sel .mark{border-color:var(--accent);background:var(--accent);color:#04140d;box-shadow:0 0 12px var(--glow)}
+  .scorebig{text-align:center;margin:14px 0 22px}
+  .scorebig .pct{font-size:3.4rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+  .restable{width:100%;border-collapse:collapse;margin-top:12px}
+  .restable th,.restable td{padding:12px;border-bottom:1px solid var(--border);text-align:left}
+  .restable th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.5px}
+  .restable td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .restable tr.total td{font-weight:700;color:var(--accent);border-top:2px solid var(--border)}
+  .rev{border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px;background:rgba(255,255,255,.03)}
+  .rev .qn{font-weight:700;color:var(--muted);font-size:.82rem;letter-spacing:.5px}
+  .rev .qt{margin:8px 0 11px;font-weight:500}
+  .pill{display:inline-block;padding:4px 11px;border-radius:99px;font-size:.82rem;font-weight:600;margin:2px 6px 2px 0}
+  .pill.ok{background:rgba(52,211,153,.14);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+  .pill.bad{background:rgba(251,113,133,.14);color:var(--bad);border:1px solid rgba(251,113,133,.4)}
+  .pill.neu{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--border)}
+  .expl{margin-top:11px;padding:12px 14px;background:rgba(255,255,255,.035);border-left:3px solid var(--accent);border-radius:8px;font-size:.92rem;color:#cfe3dc}
+  .badge{display:inline-block;font-size:.74rem;padding:2px 9px;border-radius:99px;background:rgba(251,191,36,.14);color:var(--warn);border:1px solid rgba(251,191,36,.4);margin-left:6px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:32px;letter-spacing:.3px}
+  @media(max-width:520px){.qtext{font-size:1.05rem}h1{font-size:1.35rem}.hero{height:300px}.hero-cap h1{font-size:1.25rem}.card{padding:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ SCREEN 1: LANDING ============ -->
+  <section id="screen-landing">
+    <div class="hero">
+      <img src="assets/ipdn-banner.jpg" alt="Kampus IPDN">
+      <div class="hero-cap">
+        <span class="tag" id="hero-tag"></span>
+        <h1 id="hero-h1"></h1>
+      </div>
+    </div>
+    <div class="card">
+      <h1 id="card-title"></h1>
+      <p class="sub" id="card-sub"></p>
+      <div class="stats">
+        <div class="stat"><b id="stat-soal"></b><span>Total Soal</span></div>
+        <div class="stat"><b id="stat-skill"></b><span>Skill Diuji</span></div>
+        <div class="stat"><b id="stat-durasi"></b><span>Durasi</span></div>
+      </div>
+      <p id="card-desc" style="color:var(--muted)"></p>
+      <label for="nama">Nama Peserta</label>
+      <input type="text" id="nama" placeholder="Tulis nama kamu di sini..." autocomplete="off">
+      <div class="err" id="nameErr"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startTest()">Mulai Tes</button>
+        <a class="btn btn-ghost" id="materi-link" href="#">Pelajari Materi Dulu</a>
+      </div>
+    </div>
+    <footer id="footer-landing"></footer>
+  </section>
+
+  <!-- ============ SCREEN 2: TEST ENGINE ============ -->
+  <section id="screen-test" class="hidden">
+    <div class="thead">
+      <div>
+        <div style="font-weight:600" id="peserta-label"></div>
+        <div class="progress-info"><span id="progress-text">Soal 1</span> • <span id="answered-text">0 dijawab</span></div>
+      </div>
+      <div class="timer" id="timer">00:00</div>
+    </div>
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="card" style="margin-top:16px">
+      <div class="qnum" id="q-section"></div>
+      <div class="qtext" id="q-text">—</div>
+      <div class="opts" id="q-opts"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="prev-btn" onclick="goPrev()">← Sebelumnya</button>
+        <button class="btn btn-ghost" id="next-btn" onclick="goNext()">Selanjutnya →</button>
+        <button class="btn btn-primary" id="finish-btn" onclick="finishTest()" style="margin-left:auto">Selesai Tes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3: RESULT ============ -->
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <h1>Hasil Tes</h1>
+      <p class="sub" id="result-name"></p>
+      <div class="scorebig">
+        <div class="pct" id="result-pct">0%</div>
+        <div style="color:var(--muted)" id="result-correct">0 dari 0 benar</div>
+      </div>
+      <table class="restable">
+        <thead><tr><th>Bagian</th><th class="r">Benar</th><th class="r">Total</th><th class="r">Skor</th></tr></thead>
+        <tbody id="result-rows"></tbody>
+      </table>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="showReview()">Lihat Pembahasan</button>
+        <button class="btn btn-ghost" onclick="retake()">Tes Ulang</button>
+      </div>
+    </div>
+    <footer id="footer-result"></footer>
+  </section>
+
+  <!-- ============ SCREEN 4: REVIEW ============ -->
+  <section id="screen-review" class="hidden">
+    <div class="card">
+      <h1>Pembahasan</h1>
+      <p class="sub">Periksa kembali jawabanmu beserta penjelasannya.</p>
+      <div id="review-list"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="backToResult()">← Kembali ke Hasil</button>
+      </div>
+    </div>
+    <footer id="footer-review"></footer>
+  </section>
+
+</div>
+
+<script>
+/* ================================================================
+   ZONA 1 — METADATA
+   ================================================================ */
+const CONFIG = {
+  pageTitle:    "D Ajiks Akademi – TWK Undang-Undang 2",
+  heroTag:      "TWK 6 JUNI 2026",
+  heroH1:       "Undang-Undang Dasar NRI 1945",
+  cardTitle:    "Evaluasi TWK – Undang-Undang 2",
+  cardSub:      "Uji pemahamanmu • Computer Based Test",
+  cardDesc:     "Tes ini menguji pemahaman tentang sistem ketatanegaraan Indonesia berdasarkan UUD NRI 1945: konstitusionalisme, kelembagaan negara, hak warga negara, dan proses legislasi.",
+  statSoal:     20,
+  statSkill:    1,
+  statDurasi:   "25'",
+  timerSeconds: 25 * 60,
+  materiLink:   "pembahasan-undang-undang-2.html",
+  materiLabel:  "Baca Pembahasan Lengkap",
+  sectionNames: {
+    B: "TWK — Undang-Undang Dasar NRI 1945",
+  },
+  footerText:   "© Bimbel D Ajiks Akademi — Computer Based Test",
+};
+
+/* ================================================================
+   ZONA 2 — DATA SOAL
+   ================================================================ */
+const QUESTIONS = [
+
+  { section:"B", type:"mcq",
+    text:"MPR, DPR, presiden, BPK, MA, MK, dalam melaksanakan kekuasaannya dibatasi menurut konstitusi UUD RI 1945. Manakah dari pilihan di bawah ini yang menunjukkan bukti praktik ketatanegaraan tersebut merupakan penerapan paham konstitusionalisme dalam NKRI?",
+    options:[
+      "Kekuasan negara yang terpisah satu dengan yang lain sama sekali tidak berhubungan",
+      "Mewujudkan kekuasaan negara yang sederajat dan saling megontrol satu sama lain",
+      "Presiden menjalankan fungsi sebagai pemegang kekuasaan negara secara penuh",
+      "Para pejabat legislatif menjalankan tugas sesuai kebijakan organisasi politiknya",
+      "Rakyat sebagai pemegang kedaulatan berwenang mengatur pemerintah"
+    ],
+    answer: 1,
+    expl: "Jawaban B. Konstitusionalisme membatasi kekuasaan negara melalui sistem checks and balances — semua lembaga sederajat dan saling mengontrol. Bukan kekuasaan penuh di satu tangan, bukan terpisah total tanpa hubungan satu sama lain." },
+
+  { section:"B", type:"mcq",
+    text:"Peran pemerintah dalam urusan keagamaan merupakan bukti adanya penerapan paham konstitusionalisme di Indonesia. Ketentuan ini diatur dalam konstitusi UUD NRI tahun 1945 khususnya pasal 29 ayat 2 yang dalam penerapannya warga negara...",
+    options:[
+      "Bebas untuk mengatur ajaran agama lain",
+      "Setiap warga negara untuk membuat agama sendiri",
+      "Menjalankan ibadah sesuai dengan agama dan kepercayaaannya",
+      "Berhak mendiskriminasi agama lain yang bertentangan",
+      "Bebas mendirikan tempat ibadah dimanapun tanpa ijin"
+    ],
+    answer: 2,
+    expl: "Jawaban C. Pasal 29 Ayat 2 UUD 1945 menjamin setiap warga negara bebas menjalankan ibadah sesuai agama dan kepercayaannya masing-masing. Negara menjamin kebebasan beribadah, bukan memperbolehkan mendiskriminasi atau mengatur agama lain." },
+
+  { section:"B", type:"mcq",
+    text:"Sistem konstitusional dalam penyelenggaraan kekuasaan negara bersandar pada kedaulatan rakyat yang menggambarkan check and balance serta pertanggungjawaban kekuasaan. Prinsip kedaulatan rakyat menurut paham konstitusional penting diterapkan di negara hukum karena…",
+    options:[
+      "Jaminan kekuasaan tertinggi Negara pada DPR",
+      "Sebagai jaminan pemenuhan hak-hak warga Negara oleh pemerintah",
+      "Untuk membatasi kewenangan pemerintah dalam mengatur warga Negara",
+      "Menjamin kebebasan hak warga Negara dalam kehidupan bermasyarakat",
+      "Dasar bagi pemerintah untuk mendapatkan hak kedaulatan tertinggi dari rakyat"
+    ],
+    answer: 1,
+    expl: "Jawaban B. Prinsip kedaulatan rakyat penting karena menjadi jaminan bahwa pemerintah wajib memenuhi hak-hak warga negara. Kedaulatan tertinggi tetap di tangan rakyat; DPR hanyalah wakil yang menjalankan amanah rakyat, bukan pemegang kekuasaan tertinggi." },
+
+  { section:"B", type:"mcq",
+    text:"Calon presiden/wakil presiden yang telah terpilih melalui pemilihan presiden secara langsung oleh KPU ditetapkan sebagai calon presiden/wakil presiden terpilih. Wewenang MPR dalam kaitan dengan penetapan KPU tersebut adalah…",
+    options:[
+      "Melantik presiden dan/atau wakil presiden",
+      "Meminta pertanggungjawaban presiden/wakil presiden",
+      "Mengesahkan ketetapan KPU tentang pemilu presiden",
+      "Memberi pertimbangan kepada KPU tentang pemilu presiden",
+      "Ikut dalam pembahasan hasil pemilu presiden bersama KPU"
+    ],
+    answer: 0,
+    expl: "Jawaban A. Berdasarkan Pasal 3 Ayat 2 UUD 1945, setelah KPU menetapkan pemenang Pilpres, wewenang MPR adalah melantik presiden dan/atau wakil presiden. KPU bertugas menetapkan, MPR bertugas melantik — keduanya tidak saling tumpang tindih." },
+
+  { section:"B", type:"mcq",
+    text:"Salah satu lembaga Negara yang diatur setelah amandemen UUD 1945 adalah DPD. Salah satu alasan DPD dibentuk adalah…",
+    options:[
+      "Penguatan pelaksanaan otonomi daerah",
+      "Penyeimbang pelaksanaan fungsi legislasi DPR",
+      "Penerapan fungsi check and balance di parlemen",
+      "Percepatan pembangunan ekonomi di daerah",
+      "Penyerapan aspirasi raakyat di daerah"
+    ],
+    answer: 0,
+    expl: "Jawaban A. DPD dibentuk untuk memperkuat pelaksanaan otonomi daerah. Wewenang DPD dibatasi Pasal 22D UUD 1945 hanya pada urusan yang berkaitan dengan daerah. Meski checks and balances adalah mekanisme kerjanya, alasan pembentukan yang paling spesifik dan substantif adalah penguatan otonomi daerah." },
+
+  { section:"B", type:"mcq",
+    text:"Sebelum amandemen UUD 1945 tidak dikenal lembaga negara yang mempunyai wewenang menjaga dan menegakkan kehormatan, keluhuran martabat serta perilaku hakim. Setelah amandemen UUD 1945 pasal 24B mengatur tentang Komisi Yudisial (KY). Salah satu alasan KY dibentuk adalah sebagai…",
+    options:[
+      "Penasehat hakim",
+      "Fasilitator hakim",
+      "Mitra hakim",
+      "Pengawas hakim",
+      "Penilai hakim"
+    ],
+    answer: 3,
+    expl: "Jawaban D. Berdasarkan Pasal 24B UUD 1945, Komisi Yudisial (KY) bertugas menjaga kehormatan, keluhuran martabat, serta perilaku hakim — yaitu sebagai pengawas hakim. KY bukan penasihat (memberi nasihat hukum), bukan fasilitator (penyedia fasilitas), bukan mitra (rekan sejajar)." },
+
+  { section:"B", type:"mcq",
+    text:"Tahun 1960, karena DPR tidak menyetujui rancangan anggaran pendapatan dan belanja Negara yang diajukan oleh pemerintah, presiden membubarkan DPR hasil pemilu 1955 dan kemudian membentuk DPR Gotong Royong (DPR GR). Jika dibandingkan dengan ketentuan UUD NRI 1945 perubahan, hubungan presiden dengan DPR adalah…",
+    options:[
+      "Presiden dapat membubarkan DPR",
+      "Presiden tidak dapat membubarkan DPR",
+      "Presiden bertanggung jawab kepada DPR",
+      "DPR dapat meminta pertanggung jawaban presiden",
+      "Presiden dan DPR saling mengawasi"
+    ],
+    answer: 1,
+    expl: "Jawaban B. Pasal 7C UUD 1945 menegaskan: 'Presiden tidak dapat membekukan dan/atau membubarkan DPR.' Tindakan Presiden Soekarno tahun 1960 bertentangan dengan ketentuan UUD 1945 setelah amandemen." },
+
+  { section:"B", type:"mcq",
+    text:"Dengan alasan telah terjadinya kekosongan hukum, DPR mengajukan RUU yang didukung oleh dua fraksi dalam DPR. Dari segi yuridis apabila RUU tersebut lolos dan menjadi undang-undang, konsekuensinya adalah...",
+    options:[
+      "Batal demi hukum karena secara politis sebenarnya tingkat dukungan kecil",
+      "Sah asal kedua fraksi pendukung tersebut merupakan dua fraksi terbesar di DPR",
+      "Sah asal melalui pembahasan dan melibatkan unsur pemerintah sesuai dengan ketentuan",
+      "Sah asal agenda tersebut sudah ada di dalam program legislasi nasional pada tahun itu",
+      "Tidak ada konsekuensi yuridis, kecuali rakyat yang menggugatnya secara massif"
+    ],
+    answer: 2,
+    expl: "Jawaban C. Sebuah RUU sah menjadi UU asalkan dibahas bersama dan melibatkan unsur pemerintah sesuai ketentuan. Jumlah fraksi pendukung awal tidak menentukan keabsahan; yang menentukan adalah proses pembahasan bersama DPR dan Pemerintah dengan persetujuan bersama." },
+
+  { section:"B", type:"mcq",
+    text:"Sebagaimana diatur dalam pasal 13 UUD 1945, presiden dalam mengangkat duta atau menerima duta Negara lain harus memperhatikan pertimbangan DPR. Hal tersebut dimaksudkan agar…",
+    options:[
+      "Pengangkatan duta dan penerimaan duta Negara lain sudah mendapat persetujuan DPR",
+      "Presiden dapat mempertimbangkan usulan calon yang disampaikan oleh DPR sebagai duta di Negara lain",
+      "Tidak ada penolakan dari DPR terhadap calon duta yang diangkat oleh presiden",
+      "Dapat saling berkoordinasi dan bekerja sama antara presiden dan DPR dalam kegiatan eksekutif",
+      "Dapat saling mengawasi dan mengimbangi dalam pelaksanaan tugas-tugas kenegaraan"
+    ],
+    answer: 4,
+    expl: "Jawaban E. Pasal 13 mensyaratkan 'pertimbangan' DPR (bukan persetujuan penuh). Tujuannya adalah checks and balances: Presiden dan DPR saling mengawasi dan mengimbangi. Calon duta diajukan Presiden, DPR memberi masukan — keputusan akhir tetap di tangan Presiden." },
+
+  { section:"B", type:"mcq",
+    text:"Dalam pelaksanaan musyawarah untuk membahas kegiatan pembangunan, sangat penting dimiliki sikap saling menghargai (mutual respect) sebagai perwujudan nilai Pancasila. Dalam kaitan tersebut, tercermin aktualisasi Pancasila sebagai dasar negara, dengan bukti salah satunya adalah...",
+    options:[
+      "Adanya dominasi mayoritas dalam kegiatan musyawarah",
+      "Mendahulukan kepentingan bersama di atas kepentingan pribadi",
+      "Menghindari keputusan yang menguntungkan semua pihak",
+      "Sikap saling menghargai di antara peserta musyawarah",
+      "Adanya keseimbangan antara hak dan kewajiban"
+    ],
+    answer: 1,
+    expl: "Jawaban B. Aktualisasi Pancasila (Sila ke-3 Persatuan, Sila ke-4 Musyawarah) dalam musyawarah pembangunan adalah mendahulukan kepentingan bersama di atas kepentingan pribadi/golongan. Dominasi mayoritas justru bertentangan dengan prinsip musyawarah mufakat." },
+
+  { section:"B", type:"mcq",
+    text:"Fungsi kehakiman di era orde baru menurut UUD NRI 1945 terletak pada Mahkamah Agung (MA). Selanjutnya fungsi kehakiman di era reformasi terbesar pada Mahkamah Konstitusi (MK) yang memiliki kewenangan dalam hal...",
+    options:[
+      "Pengujian materi UU atas UUD",
+      "Pembubaran organisasi kemasyarakatan",
+      "Pemberian grasi kepada terpidana",
+      "Uji materi peraturan perundangan dibawah UU terhadap UU",
+      "Seleksi calon hakim agung di MA"
+    ],
+    answer: 0,
+    expl: "Jawaban A. Kewenangan utama MK (Pasal 24C) adalah menguji materi UU terhadap UUD. MK juga berwenang membubarkan partai politik (bukan ormas). Uji materi aturan di bawah UU terhadap UU adalah wewenang MA. Seleksi calon hakim agung adalah wewenang Komisi Yudisial (KY)." },
+
+  { section:"B", type:"mcq",
+    text:"Dalam sidang PPKI disepakati siapa yang berhak menjadi warga negara Indonesia yang tertulis dalam pasal 26 ayat (1) dan (2). Tidak hanya bangsa Indonesia asli, bangsa lain yang disahkan UU juga berhak menjadi warga negara. Bagaimana nilai persatuan tergambar pada perumusan hal tersebut?",
+    options:[
+      "Bangsa yang diakomodasi sebagai warga terbatas pada yang ikut berjuang pada periode kemerdekaan",
+      "Perumus UUD 1945 memikirkan secara seksama untuk melibatkan seluruh komponen perjuangan",
+      "Pasal mengenai warga negara dibebas dalam tataran hukum internasional",
+      "Persyaratan menjadi warga negara ditetapkan dengan UU",
+      "Persatuan diantara orang Indonesia asli bersifat fundamental pada perumusan tersebut"
+    ],
+    answer: 1,
+    expl: "Jawaban B. Nilai persatuan tergambar dari sikap inklusif para perumus UUD 1945 yang merangkul seluruh komponen perjuangan kemerdekaan, termasuk keturunan bangsa lain yang setia dan ikut berjuang. Bukan eksklusif hanya untuk bangsa asli saja." },
+
+  { section:"B", type:"mcq",
+    text:"Perubahan UUD negara RI tahun 1945 dalam pasal 24 ayat 1 dimaksudkan untuk mempertegas bahwa tugas kekuasaan kehakiman dalam sistem ketatanegaraan Indonesia, yakni untuk…",
+    options:[
+      "Menyelenggarakan peradilan yang cepat dan tidak berbelit-belit bagi para pencari keadilan di masyarakat",
+      "Menyelenggarakan peradilan yang berpihak pada masyarakat kelas bawah atau kecil dengan biaya yang murah",
+      "Menjadikan lembaga pengadilan yang kuat dan mandiri yang tidak dapat dicampuri oleh kekuatan atau kekuasaan lainnya",
+      "Menyelenggarakan peradilan yang merdeka dan bebas dari intervensi pihak manapun guna menegakkan hukum dan keadilan",
+      "Menjadikan Lembaga yudikatif yang kuat dalam menyelenggarakan peradilan di Indonesia yang mengutamakan kepentingan masyarakat kecil"
+    ],
+    answer: 3,
+    expl: "Jawaban D. Bunyi Pasal 24 Ayat 1: 'Kekuasaan kehakiman merupakan kekuasaan yang merdeka untuk menyelenggarakan peradilan guna menegakkan hukum dan keadilan.' Pilihan D paling sesuai dengan teks asli pasal tersebut — merdeka, bebas intervensi, demi hukum dan keadilan." },
+
+  { section:"B", type:"mcq",
+    text:"Apabila Dewan Perwakilan Rakyat (DPR) tidak mengagendakan dalam masa persidangan berikutnya terhadap Peraturan Pemerintah Pengganti Undang-Undang yang dikeluarkan Presiden, berikut ini salah satu konsekuensinya…",
+    options:[
+      "Dewan Perwakilan Rakyat dianggap tidak sejalan dengan pemerintah",
+      "Peraturan Pemerintah Pengganti Undang-Undang tersebut cacat hukum",
+      "Presiden harus mencabut Peraturan Pemerintah Pengganti Undang-Undang tersebut",
+      "Secara yuridis tidak masalah karena otomatis akan menjadi Undang-Undang",
+      "Presiden tidak harus mengajukan pada masa persidangan dewan berikutnya"
+    ],
+    answer: 2,
+    expl: "Jawaban C. Jika DPR tidak mengagendakan/menyetujui Perppu pada masa sidang berikutnya, Perppu dinyatakan tidak mendapat persetujuan DPR sehingga Presiden wajib mencabutnya. Perppu tidak otomatis menjadi UU — persetujuan DPR adalah syarat mutlak." },
+
+  { section:"B", type:"mcq",
+    text:"Warga negara dan penduduk merupakan salah satu aspek penting yang diatur dalam UUD Negara RI Tahun 1945 pasal 26. Alasan pentingnya perihal warga negara dan penduduk diatur dalam konstitusi adalah…",
+    options:[
+      "Agar jelas kedudukan, hak, dan kewajiban dalam kehidupan berbangsa dan bernegara",
+      "Seringkali terjadi perbedaan persepsi di masyarakat antara penduduk dan warga negara",
+      "Kedudukan warga negara dan penduduk menjadi lebih jelas dalam kehidupan berbangsa",
+      "Warga negara dan penduduk memiliki hak dan kewajiban yang berbeda dalam kehidupan bernegara",
+      "Agar tidak terjadi saling klaim hak dan kewajiban antar warga negara dan penduduk"
+    ],
+    answer: 0,
+    expl: "Jawaban A. Pengaturan dalam konstitusi memberikan kepastian hukum menyeluruh tentang tiga hal: kedudukan (siapa yang WNI/bukan), hak (apa yang boleh didapat), dan kewajiban (apa yang wajib dilakukan). Pilihan C hanya menyebut kedudukan saja — kurang lengkap dibanding A." },
+
+  { section:"B", type:"mcq",
+    text:"Berdasarkan amandemen UUD Negara RI Tahun 1945 pasal 3, Majelis Permusyawaratan Rakyat (MPR) sebagai lembaga tinggi negara memiliki kewenangan untuk...",
+    options:[
+      "Mengangkat presiden dan/atau wakil presiden",
+      "Mengubah dan menetapkan UUD Negara RI 1945",
+      "Memilih presiden dan/atau wakil presiden",
+      "Membubarkan partai politik",
+      "Memberhentikan presiden dan/atau wakil presiden"
+    ],
+    answer: 1,
+    expl: "Jawaban B. Pasal 3 Ayat 1: 'MPR berwenang mengubah dan menetapkan UUD.' Sejak amandemen, Presiden dipilih langsung oleh rakyat melalui Pemilu (bukan oleh MPR). Membubarkan parpol adalah kewenangan MK. Memberhentikan Presiden harus melalui proses panjang melibatkan DPR dan MK terlebih dahulu." },
+
+  { section:"B", type:"mcq",
+    text:"Pemilihan kepala daerah sebagai representasi demokrasi yang terjadi di daerah perlu diatur pelaksanaannya dalam sebuah peraturan perundang-undangan. Berikut ini merupakan salah satu dampak yang terjadi jika para legislator tidak memperhatikan UUD 1945 dalam menyusun perundang-undangan tentang pemilihan kepala daerah yaitu…",
+    options:[
+      "Kepala daerah akan diuntungkan dengan adanya kelonggaran aturan dalam pilkada",
+      "Pelaksanaan pemilihan kepala daerah tidak dapat berjalan dengan demokrasi dan adil",
+      "Terjadinya konflik yang berkelanjutan antarpendukung kepala daerah dalam pilkada",
+      "Legislator menjadi pihak pertama yang harus bertanggung jawab jika terjadinya konflik",
+      "Pemilihan kepala daerah dapat berjalan demokratis karena sesuai keinginan legislator"
+    ],
+    answer: 1,
+    expl: "Jawaban B. UUD 1945 adalah fondasi prinsip demokrasi (Luber Jurdil). Jika legislator mengabaikan UUD dalam membuat aturan Pilkada, dampak paling mendasar adalah Pilkada tidak dapat berjalan secara demokratis dan adil — fondasinya rusak." },
+
+  { section:"B", type:"mcq",
+    text:"Pendidikan dan Kebudayaan merupakan salah satu bidang penting yang diatur dalam UUD Negara RI Tahun 1945 pasal 31. Alasan pentingnya bidang Pendidikan dan Kebudayaan diatur dalam konstitusi adalah…",
+    options:[
+      "Pendidikan menjadi pilar utama terlaksananya pembangunan di Indonesia menuju negara maju",
+      "Kebudayaan di Indonesia sangat beragam dan harus dikelola agar berkembang dan maju",
+      "Pendidikan dan kebudayaan memegang peran penting dalam membangun peradaban suatu negara",
+      "Tanpa campur tangan negara maka Pendidikan dan Kebudayaan akan maju di bidang tertentu saja",
+      "Kemajuan peradaban suatu negara sangat ditentukan oleh perkembangan teknologi Pendidikan"
+    ],
+    answer: 2,
+    expl: "Jawaban C. Pendidikan dan kebudayaan diatur dalam konstitusi karena keduanya merupakan fondasi membangun peradaban bangsa secara menyeluruh. Pilihan A hanya fokus pada pendidikan, pilihan B hanya fokus pada kebudayaan — hanya C yang mencakup keduanya sekaligus." },
+
+  { section:"B", type:"mcq",
+    text:"Dalam sistem ketatanegaraan Indonesia, pengisian jabatan hakim agung melibatkan kerja sama antarlembaga negara untuk menjaga prinsip saling mengawasi. Berdasarkan Pasal 24A UUD 1945, siapakah yang memiliki kewenangan untuk mengajukan calon hakim agung sebelum ditetapkan oleh Presiden?",
+    options:[
+      "Komisi Yudisial (KY) yang memiliki tugas mengusulkan pengangkatan hakim agung untuk menjaga kehormatan hakim.",
+      "Dewan Perwakilan Rakyat (DPR) yang memegang kekuasaan legislatif dan pengawasan jalannya peradilan.",
+      "Mahkamah Agung (MA) sebagai lembaga puncak peradilan yang paling memahami kebutuhan internal hakim.",
+      "Menteri Hukum dan Hak Asasi Manusia sebagai representasi pemerintah dalam bidang regulasi hukum.",
+      "Majelis Permusyawaratan Rakyat (MPR) selaku lembaga penjelmaan seluruh rakyat yang memegang kedaulatan tertinggi."
+    ],
+    answer: 0,
+    expl: "Jawaban A. Pasal 24A Ayat 3: KY mengusulkan calon → DPR menyetujui → Presiden menetapkan. Kewenangan mengajukan/mengusulkan calon hakim agung ada pada Komisi Yudisial (KY). DPR hanya menyetujui, bukan mengajukan; MA tidak boleh mengajukan sendiri demi mencegah nepotisme internal." },
+
+  { section:"B", type:"mcq",
+    text:"Hubungan kerja sama antara Presiden dan DPR terlihat jelas dalam proses legislasi nasional. Berdasarkan Pasal 20 UUD 1945, apa yang terjadi apabila suatu rancangan undang-undang (RUU) tidak mendapat persetujuan bersama antara Presiden dan DPR?",
+    options:[
+      "Rancangan undang-undang tersebut tidak boleh diajukan lagi dalam persidangan DPR masa itu.",
+      "Presiden dapat mengeluarkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu) sebagai solusinya.",
+      "Rancangan undang-undang tersebut otomatis diserahkan kepada Mahkamah Konstitusi untuk diuji kelayakannya.",
+      "DPR dapat mengesahkan RUU tersebut sendirian menggunakan hak angket atau hak menyatakan pendapat.",
+      "RUU tersebut langsung gugur secara permanen dan tidak dapat diajukan lagi pada masa pemerintahan berikutnya."
+    ],
+    answer: 0,
+    expl: "Jawaban A. Pasal 20 Ayat 3 UUD 1945: 'RUU yang tidak mendapat persetujuan bersama tidak boleh diajukan lagi dalam persidangan DPR masa itu.' Bukan gugur permanen — bisa diajukan kembali pada masa sidang atau kepengurusan DPR berikutnya setelah ada revisi." },
+
+];
+
+/* ================================================================
+   ZONA 3 — ENGINE
+   JANGAN diubah. Engine ini membaca CONFIG dan QUESTIONS di atas
+   secara otomatis setiap kali halaman dimuat.
+   ================================================================ */
+
+/* -- Init DOM dari CONFIG -- */
+(function initConfig(){
+  document.title = CONFIG.pageTitle;
+  document.getElementById("page-title").textContent = CONFIG.pageTitle;
+  document.getElementById("hero-tag").textContent   = CONFIG.heroTag;
+  document.getElementById("hero-h1").textContent    = CONFIG.heroH1;
+  document.getElementById("card-title").textContent = CONFIG.cardTitle;
+  document.getElementById("card-sub").textContent   = CONFIG.cardSub;
+  document.getElementById("card-desc").textContent  = CONFIG.cardDesc;
+  document.getElementById("stat-soal").textContent  = CONFIG.statSoal;
+  document.getElementById("stat-skill").textContent = CONFIG.statSkill;
+  document.getElementById("stat-durasi").textContent= CONFIG.statDurasi;
+  const ml = document.getElementById("materi-link");
+  if(!CONFIG.materiLink || CONFIG.materiLink === "#"){
+    ml.style.display = "none";
+  } else {
+    ml.href        = CONFIG.materiLink;
+    ml.textContent = CONFIG.materiLabel;
+  }
+  ["footer-landing","footer-result","footer-review"].forEach(id=>{
+    document.getElementById(id).textContent = CONFIG.footerText;
+  });
+})();
+
+/* -- State -- */
+let answers    = new Array(QUESTIONS.length).fill(null);
+let current    = 0;
+let timeLeft   = CONFIG.timerSeconds;
+let timerId    = null;
+let pesertaName = "";
+
+/* -- Screen navigation -- */
+function show(id){
+  ["screen-landing","screen-test","screen-result","screen-review"].forEach(s=>{
+    document.getElementById(s).classList.toggle("hidden", s!==id);
+  });
+  window.scrollTo(0,0);
+}
+
+/* -- Start -- */
+function startTest(){
+  const input = document.getElementById("nama");
+  const name  = input.value.trim();
+  if(!name){
+    document.getElementById("nameErr").textContent = "Mohon isi nama kamu terlebih dahulu.";
+    input.focus();
+    return;
+  }
+  document.getElementById("nameErr").textContent = "";
+  pesertaName = name;
+  answers  = new Array(QUESTIONS.length).fill(null);
+  current  = 0;
+  timeLeft = CONFIG.timerSeconds;
+  document.getElementById("peserta-label").textContent = "👤 " + pesertaName;
+  show("screen-test");
+  renderQuestion();
+  startTimer();
+}
+
+/* -- Timer -- */
+function startTimer(){
+  clearInterval(timerId);
+  updateTimerDisplay();
+  timerId = setInterval(()=>{
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft<=0){ clearInterval(timerId); finishTest(true); }
+  },1000);
+}
+function updateTimerDisplay(){
+  const m  = String(Math.floor(timeLeft/60)).padStart(2,"0");
+  const s  = String(timeLeft%60).padStart(2,"0");
+  const el = document.getElementById("timer");
+  el.textContent = m+":"+s;
+  el.classList.toggle("low", timeLeft<=60);
+}
+
+/* -- Render question -- */
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  document.getElementById("q-section").textContent = CONFIG.sectionNames[q.section] || ("Bagian "+q.section);
+  document.getElementById("q-text").textContent    = (current+1)+". "+q.text;
+  const letters  = ["A","B","C","D","E"];
+  const optsEl   = document.getElementById("q-opts");
+  optsEl.innerHTML = "";
+  q.options.forEach((opt,i)=>{
+    const div = document.createElement("div");
+    div.className = "opt" + (answers[current]===i ? " sel":"");
+    div.onclick   = ()=>selectOption(i);
+    div.innerHTML = `<span class="mark">${letters[i]}</span><span>${opt}</span>`;
+    optsEl.appendChild(div);
+  });
+  document.getElementById("progress-text").textContent = `Soal ${current+1} dari ${QUESTIONS.length}`;
+  updateAnsweredCount();
+  document.getElementById("bar-fill").style.width = ((current+1)/QUESTIONS.length*100)+"%";
+  document.getElementById("prev-btn").disabled     = current===0;
+  document.getElementById("prev-btn").style.opacity= current===0 ? .4 : 1;
+  document.getElementById("next-btn").disabled     = current===QUESTIONS.length-1;
+  document.getElementById("next-btn").style.opacity= current===QUESTIONS.length-1 ? .4 : 1;
+}
+function selectOption(i){ answers[current]=i; renderQuestion(); }
+function updateAnsweredCount(){
+  document.getElementById("answered-text").textContent = answers.filter(a=>a!==null).length+" dijawab";
+}
+function goPrev(){ if(current>0){current--;renderQuestion();} }
+function goNext(){ if(current<QUESTIONS.length-1){current++;renderQuestion();} }
+
+/* -- Finish & score -- */
+function finishTest(auto){
+  const answered = answers.filter(a=>a!==null).length;
+  if(!auto && answered<QUESTIONS.length){
+    if(!confirm(`Masih ada ${QUESTIONS.length-answered} soal belum dijawab. Yakin selesai sekarang?`)) return;
+  }
+  clearInterval(timerId);
+  computeResult();
+  show("screen-result");
+}
+function computeResult(){
+  const groups = {};
+  Object.keys(CONFIG.sectionNames).forEach(k=>{ groups[k]={c:0,t:0}; });
+  let totalCorrect=0;
+  QUESTIONS.forEach((q,i)=>{
+    if(!groups[q.section]) groups[q.section]={c:0,t:0};
+    groups[q.section].t++;
+    if(answers[i]===q.answer){ groups[q.section].c++; totalCorrect++; }
+  });
+  const total = QUESTIONS.length;
+  const pct   = Math.round(totalCorrect/total*100);
+  document.getElementById("result-name").textContent    = "Peserta: "+pesertaName;
+  document.getElementById("result-pct").textContent     = pct+"%";
+  document.getElementById("result-correct").textContent = `${totalCorrect} dari ${total} benar`;
+  const rows = document.getElementById("result-rows");
+  rows.innerHTML = "";
+  Object.keys(groups).forEach(k=>{
+    const g = groups[k];
+    const p = Math.round(g.c/g.t*100);
+    rows.innerHTML += `<tr><td>${CONFIG.sectionNames[k]||"Bagian "+k}</td><td class="r">${g.c}</td><td class="r">${g.t}</td><td class="r">${p}%</td></tr>`;
+  });
+  rows.innerHTML += `<tr class="total"><td>TOTAL</td><td class="r">${totalCorrect}</td><td class="r">${total}</td><td class="r">${pct}%</td></tr>`;
+}
+
+/* -- Review -- */
+function showReview(){
+  const list    = document.getElementById("review-list");
+  list.innerHTML = "";
+  const letters  = ["A","B","C","D","E"];
+  QUESTIONS.forEach((q,i)=>{
+    const userAns    = answers[i];
+    const isCorrect  = userAns===q.answer;
+    const userText   = userAns===null ? "— (tidak dijawab)" : `${letters[userAns]}. ${q.options[userAns]}`;
+    const correctText= `${letters[q.answer]}. ${q.options[q.answer]}`;
+    const statusPill = isCorrect
+      ? `<span class="pill ok">✓ Benar</span>`
+      : `<span class="pill bad">✗ Salah</span>`;
+    list.innerHTML += `
+      <div class="rev">
+        <div class="qn">SOAL ${i+1} • ${CONFIG.sectionNames[q.section]||"Bagian "+q.section} ${statusPill}</div>
+        <div class="qt">${q.text}</div>
+        <div>
+          <span class="pill ${isCorrect?'ok':'bad'}">Jawabanmu: ${userText}</span>
+          ${!isCorrect ? `<span class="pill neu">Kunci: ${correctText}</span>` : ``}
+        </div>
+        <div class="expl">${q.expl}</div>
+      </div>`;
+  });
+  show("screen-review");
+}
+function backToResult(){ show("screen-result"); }
+
+/* -- Retake -- */
+function retake(){
+  clearInterval(timerId);
+  document.getElementById("nama").value = "";
+  show("screen-landing");
+}
+
+/* Enter key on name field starts test */
+document.getElementById("nama").addEventListener("keydown",e=>{ if(e.key==="Enter") startTest(); });
+</script>
+</body>
+</html>
